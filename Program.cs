@@ -78,7 +78,6 @@ for (int i = 0; i < maxAnimais; i++)
 do
 {
     // Exibe as opções do menu principal
-
     Console.Clear();
 
     Console.WriteLine("Bem-vindo ao aplicativo PetFriends. As opções do menu principal são:");
@@ -90,6 +89,8 @@ do
     Console.WriteLine(" 6. Editar a descrição de personalidade de um animal");
     Console.WriteLine(" 7. Exibir todos os gatos com uma característica especificada");
     Console.WriteLine(" 8. Exibir todos os cachorros com uma característica especificada");
+    Console.WriteLine(" 9. Exibir todos os cachorros");
+    Console.WriteLine(" 10. Exibir todos os gatos");
     Console.WriteLine();
     Console.WriteLine("Digite o número da opção desejada (ou digite 'sair' para encerrar o programa)");
 
@@ -339,28 +340,168 @@ do
 
         case "5":
             // Editar a idade de um animal
-            Console.WriteLine("EM CONSTRUÇÃO - volte no próximo mês para ver novidades.");
+            Console.WriteLine("Digite o ID do animal que deseja editar a idade:");
+            resultadoLeitura = Console.ReadLine();
+            string idBusca = resultadoLeitura != null ? resultadoLeitura.ToLower() : "";
+            bool encontrado = false;
+            for (int i = 0; i < maxAnimais; i++)
+            {
+                if (nossosAnimais[i, 0].ToLower().Contains(idBusca) && nossosAnimais[i, 0] != "ID #: ")
+                {
+                    encontrado = true;
+                    bool entradaValida = false;
+                    do
+                    {
+                        Console.WriteLine($"Digite a nova idade para {nossosAnimais[i, 3]} (apelido):");
+                        resultadoLeitura = Console.ReadLine();
+                        if (resultadoLeitura != null)
+                        {
+                            idadeAnimal = resultadoLeitura;
+                            entradaValida = int.TryParse(idadeAnimal, out _);
+                        }
+                    } while (!entradaValida);
+                    nossosAnimais[i, 2] = "Idade: " + idadeAnimal;
+                    Console.WriteLine("Idade atualizada com sucesso!");
+                    break;
+                }
+            }
+            if (!encontrado)
+            {
+                Console.WriteLine("Animal não encontrado.");
+            }
             Console.WriteLine("Pressione Enter para continuar.");
             resultadoLeitura = Console.ReadLine();
             break;
 
         case "6":
             // Editar a descrição de personalidade de um animal
-            Console.WriteLine("EM CONSTRUÇÃO - volte no próximo mês para ver novidades.");
+            Console.WriteLine("Digite o ID do animal que deseja editar a personalidade:");
+            resultadoLeitura = Console.ReadLine();
+            idBusca = resultadoLeitura != null ? resultadoLeitura.ToLower() : "";
+            encontrado = false;
+            for (int i = 0; i < maxAnimais; i++)
+            {
+                if (nossosAnimais[i, 0].ToLower().Contains(idBusca) && nossosAnimais[i, 0] != "ID #: ")
+                {
+                    encontrado = true;
+                    bool entradaValida = false;
+                    do
+                    {
+                        Console.WriteLine($"Digite a nova descrição de personalidade para {nossosAnimais[i, 3]} (apelido):");
+                        resultadoLeitura = Console.ReadLine();
+                        if (resultadoLeitura != null)
+                        {
+                            descricaoPersonalidadeAnimal = resultadoLeitura.ToLower();
+                            entradaValida = descricaoPersonalidadeAnimal != "";
+                        }
+                    } while (!entradaValida);
+                    nossosAnimais[i, 5] = "Personalidade: " + descricaoPersonalidadeAnimal;
+                    Console.WriteLine("Personalidade atualizada com sucesso!");
+                    break;
+                }
+            }
+            if (!encontrado)
+            {
+                Console.WriteLine("Animal não encontrado.");
+            }
             Console.WriteLine("Pressione Enter para continuar.");
             resultadoLeitura = Console.ReadLine();
             break;
 
         case "7":
             // Exibir todos os gatos com uma característica especificada
-            Console.WriteLine("EM CONSTRUÇÃO - volte no próximo mês para ver novidades.");
+            Console.WriteLine("Digite uma característica para buscar nos gatos:");
+            resultadoLeitura = Console.ReadLine();
+            string caracteristica = resultadoLeitura != null ? resultadoLeitura.ToLower() : "";
+            bool algumGato = false;
+            for (int i = 0; i < maxAnimais; i++)
+            {
+                if (nossosAnimais[i, 1].ToLower().Contains("gato") && nossosAnimais[i, 0] != "ID #: ")
+                {
+                    for (int j = 0; j < 6; j++)
+                    {
+                        if (nossosAnimais[i, j].ToLower().Contains(caracteristica))
+                        {
+                            Console.WriteLine();
+                            for (int k = 0; k < 6; k++)
+                            {
+                                Console.WriteLine(nossosAnimais[i, k]);
+                            }
+                            algumGato = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!algumGato)
+            {
+                Console.WriteLine("Nenhum gato encontrado com essa característica.");
+            }
             Console.WriteLine("Pressione Enter para continuar.");
             resultadoLeitura = Console.ReadLine();
             break;
 
         case "8":
             // Exibir todos os cachorros com uma característica especificada
-            Console.WriteLine("EM CONSTRUÇÃO - volte no próximo mês para ver novidades.");
+            Console.WriteLine("Digite uma característica para buscar nos cachorros:");
+            resultadoLeitura = Console.ReadLine();
+            caracteristica = resultadoLeitura != null ? resultadoLeitura.ToLower() : "";
+            bool algumCachorro = false;
+            for (int i = 0; i < maxAnimais; i++)
+            {
+                if (nossosAnimais[i, 1].ToLower().Contains("cachorro") && nossosAnimais[i, 0] != "ID #: ")
+                {
+                    for (int j = 0; j < 6; j++)
+                    {
+                        if (nossosAnimais[i, j].ToLower().Contains(caracteristica))
+                        {
+                            Console.WriteLine();
+                            for (int k = 0; k < 6; k++)
+                            {
+                                Console.WriteLine(nossosAnimais[i, k]);
+                            }
+                            algumCachorro = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!algumCachorro)
+            {
+                Console.WriteLine("Nenhum cachorro encontrado com essa característica.");
+            }
+            Console.WriteLine("Pressione Enter para continuar.");
+            resultadoLeitura = Console.ReadLine();
+            break;
+        case "9":
+            // Exibir todos os cachorros
+            for (int i = 0; i < maxAnimais; i++)
+            {
+                if (nossosAnimais[i, 1].ToLower().Contains("cachorro") && nossosAnimais[i, 0] != "ID #: ")
+                {
+                    Console.WriteLine();
+                    for (int j = 0; j < 6; j++)
+                    {
+                        Console.WriteLine(nossosAnimais[i, j]);
+                    }
+                }
+            }
+            Console.WriteLine("Pressione Enter para continuar.");
+            resultadoLeitura = Console.ReadLine();
+            break;
+        case "10":
+            //Exibir todos os gatos
+            for (int i = 0; i < maxAnimais; i++)
+            {
+                if (nossosAnimais[i, 1].ToLower().Contains("gato") && nossosAnimais[i, 0] != "ID #: ")
+                {
+                    Console.WriteLine();
+                    for (int j = 0; j < 6; j++)
+                    {
+                        Console.WriteLine(nossosAnimais[i, j]);
+                    }
+                }
+            }
             Console.WriteLine("Pressione Enter para continuar.");
             resultadoLeitura = Console.ReadLine();
             break;
